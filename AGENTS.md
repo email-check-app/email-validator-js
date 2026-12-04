@@ -1,5 +1,7 @@
 # AGENTS.md
 
+> **Project:** a standalone library with its own dev cycle, not coupled to any consumer. `any-xyz/module-any-xyz-api` consumes it by published version only.
+
 Operating rules for AI agents (Claude Code, Cursor, GitHub Copilot, etc.) and
 human contributors working on this repo. **Code-style rules and code-pattern
 conventions only** — product specs and feature docs live in the markdown files
