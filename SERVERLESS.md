@@ -194,7 +194,7 @@ export { handler } from '@emailcheck/email-validator-js/serverless/aws';
 service: email-validator
 provider:
   name: aws
-  runtime: nodejs20.x
+  runtime: nodejs26.x
   region: us-east-1
 functions:
   validate:
@@ -213,7 +213,7 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       Handler: handler.handler
-      Runtime: nodejs20.x
+      Runtime: nodejs26.x
       Events:
         Validate:
           Type: Api
@@ -312,7 +312,7 @@ on hit — using `ctx.waitUntil` so the write doesn't block the response.
 ```toml
 name = "email-validator"
 main = "src/worker.ts"
-compatibility_date = "2024-01-01"
+compatibility_date = "2026-12-20"
 
 [[kv_namespaces]]
 binding = "EMAIL_CACHE"
@@ -383,7 +383,7 @@ Deploy with `gcloud`:
 ```bash
 gcloud functions deploy validateEmail \
   --gen2 \
-  --runtime=nodejs20 \
+  --runtime=nodejs26 \
   --trigger-http \
   --allow-unauthenticated \
   --region=us-central1 \

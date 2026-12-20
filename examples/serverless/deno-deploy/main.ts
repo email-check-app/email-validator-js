@@ -2,11 +2,9 @@
  * Deno Deploy Email Validator Example
  */
 
-// Import from the published module (in production)
-// import { validateEmailCore, validateEmailBatch } from 'https://deno.land/x/email_validator_js/serverless/core.ts';
-
-// For local development, use relative imports
-import { validateEmailBatch, validateEmailCore } from '../../../src/serverless/core.ts';
+// Deno resolves the published package through the npm: entry in deno.json; the repo's src/ uses
+// extensionless imports Deno can't load directly.
+import { validateEmailBatch, validateEmailCore } from '@emailcheck/email-validator-js/serverless/verifier';
 
 // Main server
 Deno.serve({ port: 8000 }, async (req: Request) => {
@@ -82,7 +80,7 @@ Deno.serve({ port: 8000 }, async (req: Request) => {
     } catch (error) {
       return new Response(
         JSON.stringify({
-          error: error.message,
+          error: error instanceof Error ? error.message : String(error),
         }),
         { status: 500, headers }
       );
@@ -128,7 +126,7 @@ Deno.serve({ port: 8000 }, async (req: Request) => {
     } catch (error) {
       return new Response(
         JSON.stringify({
-          error: error.message,
+          error: error instanceof Error ? error.message : String(error),
         }),
         { status: 500, headers }
       );

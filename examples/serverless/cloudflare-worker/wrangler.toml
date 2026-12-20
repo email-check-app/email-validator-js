@@ -1,6 +1,6 @@
 name = "email-validator-worker"
 main = "src/index.js"
-compatibility_date = "2024-01-01"
+compatibility_date = "2026-12-20"
 
 [vars]
 VALIDATION_CACHE_TTL = "3600"

@@ -6,7 +6,7 @@
 // import { edgeHandler } from '@emailcheck/email-validator-js/serverless/vercel';
 
 // For local development, use the built files:
-import vercelAdapter from '../../../../dist/serverless/adapters/vercel.js';
+import vercelAdapter from '../../../../dist/serverless/adapters/vercel.esm.js';
 
 const {edgeHandler} = vercelAdapter;
 

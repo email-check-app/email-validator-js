@@ -7,8 +7,9 @@
     "lint": "deno lint"
   },
   "imports": {
-    "@std/assert": "https://deno.land/std@0.208.0/assert/mod.ts",
-    "@std/http": "https://deno.land/std@0.208.0/http/mod.ts"
+    "@emailcheck/email-validator-js": "npm:@emailcheck/email-validator-js@^5.1.0",
+    "@std/assert": "jsr:@std/assert@^1.0.19",
+    "@std/http": "jsr:@std/http@^1.1.4"
   },
   "compilerOptions": {
     "lib": [

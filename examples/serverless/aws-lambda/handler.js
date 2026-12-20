@@ -7,7 +7,7 @@
 // import { apiGatewayHandler, lambdaHandler, cacheHandler } from '@emailcheck/email-validator-js/serverless/aws';
 
 // For local development, use the built files:
-import {apiGatewayHandler, cacheHandler, lambdaHandler} from '../../../dist/serverless/adapters/aws-lambda.js';
+import {apiGatewayHandler, cacheHandler, lambdaHandler} from '../../../dist/serverless/adapters/aws-lambda.esm.js';
 
 // API Gateway HTTP endpoint
 export const validateEmailHTTP = apiGatewayHandler;

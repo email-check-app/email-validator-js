@@ -6,7 +6,7 @@
 // import { workerHandler, EmailValidatorDO } from '@emailcheck/email-validator-js/serverless/cloudflare';
 
 // For local development, use the built files:
-import cloudflareAdapter from '../../../../dist/serverless/adapters/cloudflare.js';
+import cloudflareAdapter from '../../../../dist/serverless/adapters/cloudflare.esm.js';
 
 const {workerHandler, EmailValidatorDO} = cloudflareAdapter;
 

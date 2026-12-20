@@ -1494,7 +1494,7 @@ import { gcpHandler } from '@emailcheck/email-validator-js/serverless/gcp';
 export const validateEmail = gcpHandler;
 ```
 
-Deploy with `gcloud functions deploy --gen2 --runtime=nodejs20 --trigger-http`. See [SERVERLESS.md](SERVERLESS.md#gcp-cloud-functions-2nd-gen) for the Functions Framework integration and Cloud Run usage.
+Deploy with `gcloud functions deploy --gen2 --runtime=nodejs26 --trigger-http`. See [SERVERLESS.md](SERVERLESS.md#gcp-cloud-functions-2nd-gen) for the Functions Framework integration and Cloud Run usage.
 
 ### Netlify Functions
 

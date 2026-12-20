@@ -4,7 +4,7 @@
  * Deploy:
  *   gcloud functions deploy validateEmail \
  *     --gen2 \
- *     --runtime=nodejs20 \
+ *     --runtime=nodejs26 \
  *     --trigger-http \
  *     --allow-unauthenticated \
  *     --region=us-central1 \

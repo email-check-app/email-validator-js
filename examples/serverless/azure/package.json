@@ -9,11 +9,11 @@
     "watch": "tsc -w"
   },
   "dependencies": {
-    "@azure/functions": "^4.7.0",
-    "@emailcheck/email-validator-js": "^3.4.3"
+    "@azure/functions": "^4.17.1",
+    "@emailcheck/email-validator-js": "^5.1.0"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "typescript": "^5.5.0"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   }
 }

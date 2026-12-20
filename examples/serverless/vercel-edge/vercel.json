@@ -1,7 +1,6 @@
 {
   "functions": {
     "api/validate.js": {
-      "runtime": "@vercel/edge",
       "maxDuration": 10
     }
   },
