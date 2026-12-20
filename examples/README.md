@@ -82,6 +82,10 @@ patterns, KV write-through, and Durable Objects.
 | [`serverless/deno-deploy/`](./serverless/deno-deploy/)                       | Deno Deploy                         |
 | [`serverless/browser/`](./serverless/browser/)                               | Browser-side (no Node APIs)         |
 
+The `azure/` and `gcp/` folders are standalone projects on the published package:
+`npm install && npm start` builds the TypeScript to `dist/` and starts the local
+runtime (Azure Functions Core Tools `func`, or the Functions Framework).
+
 ## Common patterns
 
 ### Verify with the default cache

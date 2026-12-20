@@ -5,12 +5,7 @@
  * internally, so we register one wildcard route and let the adapter dispatch.
  */
 import { app } from '@azure/functions';
-
-// Production:
-// import { azureHandler } from '@emailcheck/email-validator-js/serverless/azure';
-
-// Local development against the source:
-import { azureHandler } from '../../../../../src/serverless/adapters/azure';
+import { azureHandler } from '@emailcheck/email-validator-js/serverless/azure';
 
 app.http('validateEmail', {
   methods: ['GET', 'POST', 'OPTIONS'],

@@ -2,11 +2,12 @@
   "name": "email-validator-azure-example",
   "version": "1.0.0",
   "private": true,
-  "main": "src/functions/validateEmail.js",
+  "main": "dist/src/functions/*.js",
   "scripts": {
-    "start": "func start",
     "build": "tsc",
-    "watch": "tsc -w"
+    "watch": "tsc -w",
+    "prestart": "npm run build",
+    "start": "func start"
   },
   "dependencies": {
     "@azure/functions": "^4.17.1",

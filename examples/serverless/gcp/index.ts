@@ -16,11 +16,7 @@
  *   POST /validate/batch    { "emails": ["...", "..."] }
  */
 
-// Production:
-// import { gcpHandler } from '@emailcheck/email-validator-js/serverless/gcp';
-
-// Local development against the source:
-import { gcpHandler } from '../../../src/serverless/adapters/gcp';
+import { gcpHandler } from '@emailcheck/email-validator-js/serverless/gcp';
 
 export const validateEmail = gcpHandler;
 
