@@ -14,6 +14,8 @@ linked at the bottom.
 - **Biome** handles lint + format. `biome.json` is the source of truth.
 - **Rollup** builds the published CJS + ESM bundles via
   `rollup.config.cjs` and `rollup.config.serverless.cjs`.
+- **TypeScript 7** (native `tsc`) typechecks and emits `.d.ts` via
+  `tsconfig.build.json`; it has no JS API, so no TypeScript rollup plugin.
 - **TypeScript strict mode** for both `tsconfig.json` (src) and
   `tsconfig.test.json` (src + tests + examples).
 
@@ -87,8 +89,8 @@ linked at the bottom.
 1. **Branch off `develop`** with a `<type>/<topic>` name.
 2. **`bun run typecheck && bun run test`** must be clean before pushing.
 3. **`bun run build`** is the canonical build verification.
-4. PRs target `develop`. Merging to `master` is handled by `semantic-release`
-   on the release workflow.
+4. PRs target `develop`. `semantic-release` publishes on push to
+   `develop` and `master`.
 5. Pre-commit hook runs Biome via `lint-staged`. If it fails, **fix the
    underlying issue** — don't `--no-verify`.
 
