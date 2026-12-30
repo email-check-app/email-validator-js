@@ -135,7 +135,7 @@
     "tiny-lru": "^13.1.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@rollup/plugin-commonjs": "^29.1.2",
     "@rollup/plugin-json": "^6.2.0",
     "@rollup/plugin-node-resolve": "^16.1.0",
@@ -144,13 +144,13 @@
     "@semantic-release/github": "^13.0.2",
     "@semantic-release/npm": "^14.0.1",
     "@semantic-release/release-notes-generator": "^15.0.1",
-    "@types/aws-lambda": "^8.10.165",
+    "@types/aws-lambda": "^8.10.166",
     "@types/bun": "^1.5.0",
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
-    "rollup": "^5.1.0",
+    "lint-staged": "^17.7.1",
+    "rollup": "^5.2.1",
     "rollup-plugin-esbuild": "^6.2.1",
     "semantic-release": "^26.0.3",
     "typescript": "^7.1.2"
