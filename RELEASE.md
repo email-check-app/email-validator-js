@@ -41,26 +41,13 @@ Configured in [`.releaserc.json`](./.releaserc.json):
 | `BREAKING CHANGE:` footer or `breaking:` type              | major   |
 | `docs:` / `style:` / `test:` / `build:` / `ci:` / `chore:` | none    |
 
-## CI release — provenance + `NPM_TOKEN`
+## CI release
 
-CI authenticates with the `NPM_TOKEN` secret and publishes with
-[sigstore provenance](https://docs.npmjs.com/generating-provenance-statements)
-because:
-
-- The source repo is **public**, so npm accepts provenance attestations.
-- The Release workflow grants `id-token: write` so GitHub mints an OIDC
-  token for sigstore.
-- `package.json#publishConfig.provenance: true` flips provenance on for
-  every CI publish.
-
-### One-time setup
-
-1. On npmjs.com → "Access Tokens" → create a **granular automation token**
-   with **Read + Publish** on `@emailcheck/email-validator-js`.
-2. GitHub: repo → Settings → Secrets and variables → Actions → add
-   `NPM_TOKEN`.
-3. The npm account must already be a maintainer on
-   `@emailcheck/email-validator-js`.
+CI publishes through npm [trusted publishing](https://docs.npmjs.com/trusted-publishers), so no npm
+token is stored. On npmjs.com the package trusts `release.yml` of `email-check-app/email-validator-js`;
+the workflow's `id-token: write` permission proves the identity, and npm adds the provenance
+attestation. Renaming the workflow file or the repository breaks publishing until the entry in the
+package's npm settings matches again.
 
 ## Local dry-run (semantic-release)
 
@@ -121,8 +108,8 @@ runs everything except the actual publish + tag.
 
 - **`No release published`** — only `chore` / `docs` / `test` commits since
   the last tag. Add a `feat:` or `fix:` if a release was expected.
-- **`E401 unauthorized`** — `NPM_TOKEN` (CI) or your local `npm login` is
-  missing / expired / scoped too narrowly.
+- **`E401` / `E404` in CI** — the trusted publisher on npmjs.com does not match
+  this repository and `release.yml`. Locally: run `npm login`.
 - **`E403 forbidden`** — your account isn't a maintainer on the package.
 - **`Unsupported GitHub Actions source repository visibility: "private"`** —
   the source repo was made private. Drop `publishConfig.provenance: true`
